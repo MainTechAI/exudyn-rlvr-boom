@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "train": 24,
+    "dev": 8,
+    "test": 12,
+    "stress": 4
+  },
+  "sha256": {
+    "train": "33ce808f759e3c10",
+    "dev": "a450d86772d88285",
+    "test": "f03e4a34bf4555fd",
+    "stress": "cf3cd5fa8ad47b72"
+  }
+}

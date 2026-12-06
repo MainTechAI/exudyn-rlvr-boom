@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exudyn-rlvr-boom"
+version = "0.1.0"
+description = "Headless Exudyn multibody RLVR post-training and benchmark pipeline for rotary boom controller repair on CSC Roihu (GH200)."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "exudyn==1.14.6",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+train = [
+    "transformers>=4.46.0",
+    "peft>=0.13.0",
+    "accelerate>=1.0.0",
+    "huggingface_hub>=0.26.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["roihu_rlvr_robotics*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
