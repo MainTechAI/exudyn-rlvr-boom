@@ -167,9 +167,52 @@ def test_end_to_end_smoke_calibrate_resume_eval_report(tmp_path):
 
 def test_slurm_and_staging_scripts_bash_syntax():
     slurm_dir = PKG_ROOT / "slurm"
-    for fname in ("stage_roihu_gpu.sh", "smoke.sbatch", "production.sbatch"):
+    for fname in (
+        "stage_roihu_gpu.sh",
+        "stage_benchmark_models.sh",
+        "smoke.sbatch",
+        "production.sbatch",
+        "benchmark.sbatch",
+        "benchmark_parallel.sbatch",
+    ):
         proc = subprocess.run(["bash", "-n", str(slurm_dir / fname)], capture_output=True, text=True)
         assert proc.returncode == 0, (fname, proc.stderr)
+
+
+def test_benchmark_leaderboard_end_to_end(tmp_path):
+    """Verify multi-model benchmark-summary produces sorted leaderboard.{md,json,svg} with pass@k."""
+    res_dir = tmp_path / "bench"
+    res_dir.mkdir()
+    for label, p_pass in (("ModelA-Weak", "0.15"), ("ModelB-RLVR", "0.85")):
+        cli_main([
+            "eval",
+            "--manifest-dir", str(MANIFEST_DIR),
+            "--backend", "mock",
+            "--mock-pass-prob", p_pass,
+            "--split", "stress",
+            "--tier", "easy",
+            "--label", label,
+            "--draws", "4",
+            "--workers", "1",
+            "--out-jsonl", str(res_dir / f"eval_stress_easy_{label}.jsonl"),
+        ])
+
+    out_lb = tmp_path / "lb"
+    cli_main([
+        "benchmark-summary",
+        "--manifest-dir", str(MANIFEST_DIR),
+        "--split", "stress",
+        "--tier", "easy",
+        "--results-dir", str(res_dir),
+        "--out-dir", str(out_lb),
+    ])
+    lb_json = json.loads((out_lb / "leaderboard.json").read_text())
+    assert len(lb_json["models"]) == 2
+    assert lb_json["models"][0]["label"] == "ModelB-RLVR"
+    assert "4" in lb_json["models"][0]["macro_pass_at_k"]
+    assert "ModelB-RLVR" in (out_lb / "leaderboard.md").read_text()
+    svg = (out_lb / "leaderboard.svg").read_text()
+    assert svg.startswith("<svg ") and "</svg>" in svg
 
 
 def test_vllm_lora_policy_batching_and_hot_swap_stub(tmp_path):

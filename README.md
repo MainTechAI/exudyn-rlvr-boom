@@ -30,9 +30,10 @@ roihu_rlvr_robotics/
 ├── policy.py       # HFLoRAPolicy, VLLMLoRAPolicy (prefix caching + LoRA hot-swap), MockPolicy
 ├── train.py        # On-policy single-update group-relative LoRA trainer with resume
 ├── report.py       # Held-out Markdown report, SVG matched-trace plot, train-only JSONL export
-├── run.py          # Unified CLI (build-manifests, calibrate, smoke, train, eval, report)
+├── benchmark.py    # Multi-model leaderboard aggregator (pass@1/4/8, safety rate, SVG chart)
+├── run.py          # Unified CLI (build-manifests, calibrate, smoke, train, eval, report, benchmark-summary)
 ├── manifests/      # Frozen train / dev / test / stress JSONL manifests + SHA256 metadata
-├── slurm/          # Roihu ARM64 staging script + gputest smoke & gpumedium production jobs
+├── slurm/          # Roihu staging, smoke, production, and sequential/parallel multi-model benchmarks
 └── tests/          # Exudyn physics, parser security, manifest hygiene, mock E2E & tiny-Qwen2 tests
 ```
 
@@ -43,7 +44,7 @@ Always stage packages and submit GPU jobs from the **ARM64 GPU login node** (`ro
 ```bash
 ssh <user>@roihu-gpu.csc.fi
 cd /scratch/<project>
-git clone git@github.com:Olegario228/exudyn-rlvr-boom.git
+git clone https://github.com/Olegario228/exudyn-rlvr-boom.git
 cd exudyn-rlvr-boom
 
 # 1. Stage Exudyn (aarch64), PEFT/Transformers, and offline HF model snapshot
@@ -56,9 +57,35 @@ mkdir -p logs
 sbatch --account=${CSC_PROJECT} roihu_rlvr_robotics/slurm/smoke.sbatch
 
 # 3. 120-minute gpumedium run (Base eval -> Online GRPO -> Adapter eval -> Report + SVG)
-TIER=medium MAX_GROUPS=24 TRAIN_WALL_MIN=60 \
+TIER=easy GROUP_SIZE=8 MAX_GROUPS=160 EVAL_DRAWS=8 TRAIN_WALL_MIN=70 \
   sbatch --account=${CSC_PROJECT} roihu_rlvr_robotics/slurm/production.sbatch
 ```
+
+## Multi-Model Open-LLM Benchmark (Sequential 1×GH200 or Parallel 4×GH200)
+
+Compare multiple open-source LLMs (plus your trained RLVR LoRA adapter) under identical frozen prompts, decoding, and Exudyn grading:
+
+```bash
+# 1. Pre-stage models on roihu-gpu.csc.fi (default: Qwen2.5-Coder 3B, 7B, 14B, 32B; override via MODELS="...")
+export CSC_PROJECT=project_200xxxx
+bash roihu_rlvr_robotics/slurm/stage_benchmark_models.sh
+
+# 2a. Sequential (1x GH200, one model at a time)
+TIER=easy DRAWS=8 \
+  ADAPTER_BASE=Qwen2.5-Coder-3B-Instruct \
+  ADAPTER_PATH=/scratch/${CSC_PROJECT}/roihu_rlvr_robotics/runs/prod_<JOBID>/train/adapter_final \
+  ADAPTER_LABEL=Qwen2.5-Coder-3B-Exudyn-RLVR \
+  sbatch --account=${CSC_PROJECT} roihu_rlvr_robotics/slurm/benchmark.sbatch
+
+# 2b. Or Parallel (4x GH200 on 1 node, running 4 models simultaneously)
+TIER=easy DRAWS=8 \
+  ADAPTER_BASE=Qwen2.5-Coder-3B-Instruct \
+  ADAPTER_PATH=/scratch/${CSC_PROJECT}/roihu_rlvr_robotics/runs/prod_<JOBID>/train/adapter_final \
+  ADAPTER_LABEL=Qwen2.5-Coder-3B-Exudyn-RLVR \
+  sbatch --account=${CSC_PROJECT} roihu_rlvr_robotics/slurm/benchmark_parallel.sbatch
+```
+
+Each benchmark run generates `leaderboard.md`, `leaderboard.json`, and `leaderboard.svg` with macro `pass@1` (95% CI), unbiased `pass@4`/`pass@8`, per-fault-type breakdown (`gravity_hold` vs. `reversal_windup`), safety violation rate, and format error rate.
 
 ## Local CPU Verification
 

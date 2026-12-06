@@ -13,6 +13,7 @@ import time
 from pathlib import Path
 from typing import Any, Optional
 
+from .benchmark import build_benchmark_leaderboard
 from .grader import GRADER_VERSION, GraderPool, grader_code_hash
 from .plant import exudyn_version
 from .policy import HFLoRAPolicy, MockPolicy, SampledCompletion, VLLMLoRAPolicy
@@ -426,6 +427,25 @@ def cmd_report(args: argparse.Namespace) -> None:
     print(json.dumps({"report_md": str(Path(args.out_dir) / "report.md"), "macro_delta": rep["macro_delta"]}, indent=2))
 
 
+def cmd_benchmark_summary(args: argparse.Namespace) -> None:
+    eval_pairs: list[tuple[str, str | Path]] = []
+    if args.results_dir:
+        rdir = Path(args.results_dir)
+        pattern = f"eval_{args.split}_{args.tier}_*.jsonl"
+        for p in sorted(rdir.glob(pattern)):
+            label = p.stem[len(f"eval_{args.split}_{args.tier}_"):]
+            eval_pairs.append((label, p))
+    for spec in args.model_jsonl or []:
+        if "=" not in spec:
+            raise ValueError(f"--model-jsonl expects LABEL=PATH, got {spec}")
+        label, path = spec.split("=", 1)
+        eval_pairs.append((label, path))
+    if not eval_pairs:
+        raise ValueError("No evaluation JSONL files found (pass --results-dir or --model-jsonl LABEL=PATH)")
+    res = build_benchmark_leaderboard(eval_pairs, args.manifest_dir, args.split, args.tier, args.out_dir)
+    print(json.dumps({"leaderboard_md": str(Path(args.out_dir) / "leaderboard.md"), "n_models": len(res["models"])}, indent=2))
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="CSC Roihu Exudyn Robotics RLVR Pipeline")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -510,6 +530,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_rp.add_argument("--out-dir", required=True)
     p_rp.add_argument("--expected-draws", type=int, default=4)
     p_rp.set_defaults(func=cmd_report)
+
+    p_bs = sub.add_parser("benchmark-summary", help="Aggregate multiple model eval JSONLs into a leaderboard + SVG")
+    p_bs.add_argument("--manifest-dir", default="roihu_rlvr_robotics/manifests")
+    p_bs.add_argument("--split", choices=("dev", "test", "stress"), default="test")
+    p_bs.add_argument("--tier", default="easy")
+    p_bs.add_argument("--results-dir", default=None, help="Directory containing eval_<split>_<tier>_<label>.jsonl files")
+    p_bs.add_argument("--model-jsonl", action="append", help="Explicit LABEL=PATH pair (repeatable)")
+    p_bs.add_argument("--out-dir", required=True)
+    p_bs.set_defaults(func=cmd_benchmark_summary)
 
     return p
 

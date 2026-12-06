@@ -430,7 +430,7 @@ def generate_comparison_report(
         f"| Hard safety violations / graded | {b_sum['n_hard_violations']}/{b_sum['n_graded']} ({b_sum['hard_violation_rate']:.1%}) | {a_sum['n_hard_violations']}/{a_sum['n_graded']} ({a_sum['hard_violation_rate']:.1%}) | {a_sum['hard_violation_rate'] - b_sum['hard_violation_rate']:+.1%} |",
         f"| Outstanding infra errors (excluded) | {b_sum['n_infra_errors']} | {a_sum['n_infra_errors']} | |",
         "",
-        "> **Statistical scope:** A pilot suite of 12 correlated commissioning tickets × 4 draws supports a work-order-level summary, not per-ticket significance claims. Generalization claims apply within this rotary-boom plant; `stress` split results are reported separately.",
+        f"> **Statistical scope:** A pilot suite of {len(all_tids)} correlated commissioning tickets × {expected_draws_per_ticket} draws supports a work-order-level summary, not per-ticket significance claims. Generalization claims apply within this rotary-boom plant; `stress` split results are reported separately.",
         "",
     ]
 

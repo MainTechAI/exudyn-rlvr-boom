@@ -4,6 +4,7 @@ __pycache__/
 .venv/
 logs/
 runs/
+roihu_results/
 *.egg-info/
 dist/
 build/
