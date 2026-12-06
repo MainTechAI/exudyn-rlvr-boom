@@ -377,6 +377,7 @@ def cmd_train(args: argparse.Namespace) -> None:
         microbatch_size=args.microbatch_size,
         seed=args.seed,
         checkpoint_every_steps=args.checkpoint_every,
+        snapshot_every_steps=args.snapshot_every,
         max_wall_minutes=args.max_wall_minutes,
         workers=args.workers,
     )
@@ -505,6 +506,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_tr.add_argument("--lr", type=float, default=2e-5)
     p_tr.add_argument("--kl-beta", type=float, default=0.0)
     p_tr.add_argument("--checkpoint-every", type=int, default=2)
+    p_tr.add_argument("--snapshot-every", type=int, default=0, help="Save immutable adapter snapshots under snapshots/step_XXXX every N steps (0=off)")
     p_tr.add_argument("--max-wall-minutes", type=float, default=None)
     p_tr.add_argument("--resume-from", default=None)
     p_tr.add_argument("--stop-after-steps", type=int, default=None)

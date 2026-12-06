@@ -284,3 +284,28 @@ def test_vllm_lora_policy_batching_and_hot_swap_stub(tmp_path):
     second_lora_id = calls[-1]["lora_request"].lora_int_id
     assert second_lora_id == first_lora_id + 1
     assert calls[-1]["lora_request"].lora_path != calls[-2]["lora_request"].lora_path
+
+
+def test_train_saves_periodic_adapter_snapshots(tmp_path):
+    """Verify --snapshot-every writes distinct immutable step_XXXX adapter directories + metadata."""
+    out_dir = tmp_path / "train_snaps"
+    cli_main([
+        "train",
+        "--manifest-dir", str(MANIFEST_DIR),
+        "--backend", "mock",
+        "--tier", "medium",
+        "--group-size", "2",
+        "--groups-per-step", "1",
+        "--max-groups", "4",
+        "--snapshot-every", "2",
+        "--workers", "1",
+        "--out-dir", str(out_dir),
+    ])
+    summary = json.loads((out_dir / "train_summary.json").read_text())
+    snaps = [Path(p) for p in summary["saved_snapshots"]]
+    assert [p.name for p in snaps] == ["step_0002", "step_0004"]
+    for p, expected_step in zip(snaps, (2, 4)):
+        assert (p / "mock_adapter.json").exists()
+        meta = json.loads((p / "snapshot_meta.json").read_text())
+        assert meta["step_idx"] == expected_step
+        assert meta["groups_done"] == expected_step

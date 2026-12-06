@@ -53,6 +53,7 @@ class TrainConfig:
     adv_eps: float = 1e-4
     seed: int = 42
     checkpoint_every_steps: int = 2
+    snapshot_every_steps: int = 0
     max_wall_minutes: Optional[float] = None
     workers: int = 4
     max_retries: int = 1
@@ -149,6 +150,7 @@ def run_training(
     traj_path = out / "train_trajectories.jsonl"
     metrics_path = out / "train_metrics.jsonl"
     latest_ckpt = out / "checkpoint_latest"
+    snapshots_root = out / "snapshots"
     final_adapter = out / "adapter_final"
 
     is_torch = hasattr(policy, "torch")
@@ -183,6 +185,7 @@ def run_training(
     t_start = time.monotonic()
     steps_this_call = 0
     deadline_hit = False
+    saved_snapshots: list[str] = sorted(str(p) for p in snapshots_root.glob("step_*")) if snapshots_root.exists() else []
 
     with GraderPool(workers=cfg.workers, max_retries=cfg.max_retries) as pool:
         while groups_done < cfg.max_groups:
@@ -353,6 +356,25 @@ def run_training(
                     is_torch=is_torch,
                 )
 
+            if cfg.snapshot_every_steps > 0 and (
+                step_idx % cfg.snapshot_every_steps == 0 or groups_done >= cfg.max_groups
+            ):
+                snap_dir = snapshots_root / f"step_{step_idx:04d}"
+                if str(snap_dir) not in saved_snapshots:
+                    policy.save_adapter(snap_dir)
+                    snap_meta = {
+                        "step_idx": step_idx,
+                        "groups_done": groups_done,
+                        "updates_applied": updates_applied,
+                        "step_mean_reward": mrec["mean_reward"],
+                        "step_pass_rate": mrec["pass_rate"],
+                        "wall_s_elapsed": round(time.monotonic() - t_start, 2),
+                    }
+                    (snap_dir / "snapshot_meta.json").write_text(
+                        json.dumps(snap_meta, indent=2) + "\n", encoding="utf-8"
+                    )
+                    saved_snapshots.append(str(snap_dir))
+
     # Always save final checkpoint & adapter before returning.
     _save_trainer_checkpoint(
         latest_ckpt,
@@ -380,6 +402,7 @@ def run_training(
         "total_wall_s": round(time.monotonic() - t_start, 2),
         "final_adapter": str(final_adapter),
         "latest_checkpoint": str(latest_ckpt),
+        "saved_snapshots": saved_snapshots,
     }
     (out / "train_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary
