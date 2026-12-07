@@ -17,7 +17,7 @@ This repository contains the benchmark (frozen tickets and grader), the training
 1. [The benchmark](#1-the-benchmark)
 2. [The experiment](#2-the-experiment)
 3. [Results](#3-results)
-4. [Validity audit: what the benchmark actually measures](#4-validity-audit-what-the-benchmark-actually-measures)
+4. [Analysis: what the benchmark actually measures](#4-analysis-what-the-benchmark-actually-measures)
 5. [Conclusions](#5-conclusions)
 6. [Reproducing the benchmark and the experiment](#6-reproducing-the-benchmark-and-the-experiment)
 7. [Repository layout](#7-repository-layout)
@@ -107,7 +107,7 @@ The manifests in [`roihu_rlvr_robotics/manifests/`](roihu_rlvr_robotics/manifest
 
 The two runs differ in model size, prompt tier and sampling budget at the same time, so they are **not** a controlled comparison of 3B vs 7B.
 
-**Evaluation protocol.** Every policy is evaluated on the frozen test (12 tickets) and stress (4 tickets) splits with 8 sampled attempts per ticket, temperature 1.0, top-p 1.0, a 192-token limit and fixed seeds. pass@1 is the macro average over tickets. Intervals are 95% percentile bootstraps over tickets. The run-2 checkpoints at iterations 50, 100, 150 and 200 were evaluated after training, to draw the learning curve. The final adapter was fixed in advance, and test and stress rewards were never used in any update.
+**Evaluation protocol.** Every policy is evaluated on the frozen test (12 tickets) and stress (4 tickets) splits with 8 sampled attempts per ticket, temperature 1.0, top-p 1.0, a 192-token limit and fixed seeds. pass@1 is the macro average over tickets. Intervals are 95% percentile bootstraps over tickets. The run-2 checkpoints at iterations 50, 100, 150 and 200 were evaluated after training, to draw the learning curve. The final adapter was fixed in advance, and test and stress rewards were never used in any update. The prompts contain only allow-listed fields: hidden scenarios and reference patches are never shown to the model, and training uses the 24 train tickets only. Base models and adapters are evaluated with the same seeds, decoding settings and grader version.
 
 ---
 
@@ -139,15 +139,7 @@ What stands out:
 
 ---
 
-## 4. Validity audit: what the benchmark actually measures
-
-Two reviewers analysed the logs independently: Claude Opus 5.5 and GPT-6.2-Astra. Their conclusions agreed.
-
-### What checks out
-
-- **No leakage into prompts or training.** Hidden scenarios and reference patches are in the public manifests, but the prompt renderer only passes allow-listed fields to the model. All 6,400 training rollouts of run 2 come from the 24 train tickets.
-- **The grades replay.** 960 logged run-2 evaluation records and 251 exported run-1 training successes were re-graded. Pass/fail and reward matched for all 1,211 records, and every failure category matched where one was recorded. Halving the physics step does not change the key stress result.
-- **Matched evaluation settings.** Run-2 logs confirm the same seeds, decoding, manifest hashes and grader hash (`b89a63366a54a609`) for base and adapter. The multi-model job used the same protocol, but only its aggregates are available. No infrastructure errors occurred.
+## 4. Analysis: what the benchmark actually measures
 
 ### The main caveat: one fixed answer solves the benchmark
 
@@ -195,7 +187,7 @@ This is a real safety-margin deficiency on one simulated manoeuvre, caught by th
 
 | Claim | Support |
 |---|---|
-| The loop works end to end: LLM → JSON patch → physics-simulator grading → GRPO + LoRA on a single GPU, with clean splits and replayable grades | **Strong** |
+| The loop works end to end: LLM → JSON patch → physics-simulator grading → GRPO + LoRA on a single GPU, with clean train/test splits and deterministic grading | **Strong** |
 | On these two fault families, a few minutes of RLVR turn a 7B model that usually fails into one that reliably produces passing, safe repairs, far above untuned models up to 32B | **Strong**, within this benchmark |
 | The specialised 3B beats untuned 32B on easy prompts (57/96 vs 20/96) | **Moderate:** aggregates only, and the order reverses on medium prompts (7/96 vs 16/96) |
 | The model diagnoses controller faults from the trace, or "learned control engineering" | **Unsupported:** a fixed patch matches it, and trace use was never ablated |
@@ -219,7 +211,7 @@ This is a real safety-margin deficiency on one simulated manoeuvre, caught by th
 
 ## 6. Reproducing the benchmark and the experiment
 
-Requirements: Python ≥ 3.12 and Exudyn 1.14.6 (installed automatically). Everything was tested on Linux. The benchmark, grader and audit run on any CPU. Evaluating or training an LLM needs a CUDA GPU. Our runs used one NVIDIA GH200, and colocated vLLM sampling and LoRA training of the 7B model needs a large-memory GPU.
+Requirements: Python ≥ 3.12 and Exudyn 1.14.6 (installed automatically). Everything was tested on Linux. The benchmark, the grader and the fixed-patch check run on any CPU. Evaluating or training an LLM needs a CUDA GPU. Our runs used one NVIDIA GH200, and colocated vLLM sampling and LoRA training of the 7B model needs a large-memory GPU.
 
 ### Install and test (CPU)
 
@@ -237,7 +229,7 @@ pytest roihu_rlvr_robotics/tests -q        # physics, parser security, split hyg
 # Regenerate and validate all tickets; the output is byte-identical to roihu_rlvr_robotics/manifests/
 python -m roihu_rlvr_robotics.run build-manifests --manifest-dir /tmp/manifests
 
-# Fixed-patch audit from section 4, plus the stress_reve_01 traces (about one minute)
+# Fixed-patch check from section 4, plus the stress_reve_01 traces (about one minute)
 python scripts/counterfactual_patches.py
 
 # Dry run of evaluation and training with a mock policy (no GPU, no model download)
@@ -318,7 +310,7 @@ roihu_rlvr_robotics/
 ├── manifests/      # Frozen train / dev / test / stress tickets + SHA-256 metadata
 ├── slurm/          # Batch scripts used for the original cluster runs
 └── tests/          # Physics, parser security, manifest hygiene, mock end-to-end tests
-scripts/            # Fixed-patch audit, results summary, README figures
+scripts/            # Fixed-patch check, results summary, README figures
 docs/results/       # Result files behind the numbers in this README
 docs/figures/       # README figures
 ```
