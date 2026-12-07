@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "exudyn-rlvr-boom"
 version = "0.1.0"
-description = "Headless Exudyn multibody RLVR post-training and benchmark pipeline for rotary boom controller repair on CSC Roihu (GH200)."
+description = "Simulator-graded benchmark and RLVR post-training pipeline for LLM-based robot-controller repair (Exudyn multibody physics)."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

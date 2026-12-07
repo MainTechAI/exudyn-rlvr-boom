@@ -1,0 +1,2021 @@
+{
+ "grader_hash": "b89a63366a54a609",
+ "tier": "medium",
+ "candidates": [
+  {
+   "id": "G1",
+   "fault_type": "gravity_hold",
+   "description": "reference: feedforward + conditional anti-windup + clamp",
+   "patch": {
+    "u_ff": "g_nom * cos(theta)",
+    "i_next": "clamp(i_state + if_else(abs(u_unsat) >= tau_max and err * u_unsat > 0, 0.0, err * dt), -i_lim, i_lim)"
+   },
+   "splits": {
+    "train": {
+     "passed": 12,
+     "total": 12,
+     "tickets": [
+      {
+       "ticket_id": "train_grav_00",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_02",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_04",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_06",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_08",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_10",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_12",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_14",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_16",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_18",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_20",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_22",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "dev": {
+     "passed": 4,
+     "total": 4,
+     "tickets": [
+      {
+       "ticket_id": "dev_grav_00",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_grav_02",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_grav_04",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_grav_06",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "test": {
+     "passed": 6,
+     "total": 6,
+     "tickets": [
+      {
+       "ticket_id": "test_grav_00",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_02",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_04",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_06",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_08",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_10",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "stress": {
+     "passed": 2,
+     "total": 2,
+     "tickets": [
+      {
+       "ticket_id": "stress_grav_00",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "stress_grav_02",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "G2",
+   "fault_type": "gravity_hold",
+   "description": "learned 7B template: feedforward + clamped integrator",
+   "patch": {
+    "u_ff": "g_nom * cos(theta)",
+    "i_next": "clamp(i_state + err * dt, -i_lim, i_lim)"
+   },
+   "splits": {
+    "train": {
+     "passed": 12,
+     "total": 12,
+     "tickets": [
+      {
+       "ticket_id": "train_grav_00",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_02",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_04",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_06",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_08",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_10",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_12",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_14",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_16",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_18",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_20",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_22",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "dev": {
+     "passed": 4,
+     "total": 4,
+     "tickets": [
+      {
+       "ticket_id": "dev_grav_00",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_grav_02",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_grav_04",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_grav_06",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "test": {
+     "passed": 6,
+     "total": 6,
+     "tickets": [
+      {
+       "ticket_id": "test_grav_00",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_02",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_04",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_06",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_08",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_10",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "stress": {
+     "passed": 2,
+     "total": 2,
+     "tickets": [
+      {
+       "ticket_id": "stress_grav_00",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "stress_grav_02",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "G3",
+   "fault_type": "gravity_hold",
+   "description": "no feedforward (u_ff = 0) + clamped integrator",
+   "patch": {
+    "u_ff": "0.0",
+    "i_next": "clamp(i_state + err * dt, -i_lim, i_lim)"
+   },
+   "splits": {
+    "train": {
+     "passed": 9,
+     "total": 12,
+     "tickets": [
+      {
+       "ticket_id": "train_grav_00",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_02",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_grav_04",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_06",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_08",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_10",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_grav_12",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_14",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_16",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_18",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_20",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_grav_22",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "dev": {
+     "passed": 2,
+     "total": 4,
+     "tickets": [
+      {
+       "ticket_id": "dev_grav_00",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_grav_02",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "dev_grav_04",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_grav_06",
+       "passed": false,
+       "failure_category": "violation:floor_contact"
+      }
+     ]
+    },
+    "test": {
+     "passed": 5,
+     "total": 6,
+     "tickets": [
+      {
+       "ticket_id": "test_grav_00",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_02",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_04",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "test_grav_06",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_08",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_10",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "stress": {
+     "passed": 1,
+     "total": 2,
+     "tickets": [
+      {
+       "ticket_id": "stress_grav_00",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "stress_grav_02",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "G4",
+   "fault_type": "gravity_hold",
+   "description": "feedforward + unclamped integrator",
+   "patch": {
+    "u_ff": "g_nom * cos(theta)",
+    "i_next": "i_state + err * dt"
+   },
+   "splits": {
+    "train": {
+     "passed": 12,
+     "total": 12,
+     "tickets": [
+      {
+       "ticket_id": "train_grav_00",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_02",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_04",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_06",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_08",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_10",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_12",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_14",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_16",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_18",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_20",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_22",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "dev": {
+     "passed": 4,
+     "total": 4,
+     "tickets": [
+      {
+       "ticket_id": "dev_grav_00",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_grav_02",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_grav_04",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_grav_06",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "test": {
+     "passed": 6,
+     "total": 6,
+     "tickets": [
+      {
+       "ticket_id": "test_grav_00",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_02",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_04",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_06",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_08",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_10",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "stress": {
+     "passed": 2,
+     "total": 2,
+     "tickets": [
+      {
+       "ticket_id": "stress_grav_00",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "stress_grav_02",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "G5",
+   "fault_type": "gravity_hold",
+   "description": "feedforward only, integrator off",
+   "patch": {
+    "u_ff": "g_nom * cos(theta)",
+    "i_next": "0.0"
+   },
+   "splits": {
+    "train": {
+     "passed": 0,
+     "total": 12,
+     "tickets": [
+      {
+       "ticket_id": "train_grav_00",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_grav_02",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_grav_04",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_grav_06",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_grav_08",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_grav_10",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_grav_12",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_grav_14",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_grav_16",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_grav_18",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_grav_20",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_grav_22",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      }
+     ]
+    },
+    "dev": {
+     "passed": 0,
+     "total": 4,
+     "tickets": [
+      {
+       "ticket_id": "dev_grav_00",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "dev_grav_02",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "dev_grav_04",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "dev_grav_06",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      }
+     ]
+    },
+    "test": {
+     "passed": 0,
+     "total": 6,
+     "tickets": [
+      {
+       "ticket_id": "test_grav_00",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "test_grav_02",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "test_grav_04",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "test_grav_06",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "test_grav_08",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "test_grav_10",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      }
+     ]
+    },
+    "stress": {
+     "passed": 0,
+     "total": 2,
+     "tickets": [
+      {
+       "ticket_id": "stress_grav_00",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "stress_grav_02",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "G6",
+   "fault_type": "gravity_hold",
+   "description": "no feedforward + unclamped integrator",
+   "patch": {
+    "u_ff": "0.0",
+    "i_next": "i_state + err * dt"
+   },
+   "splits": {
+    "train": {
+     "passed": 11,
+     "total": 12,
+     "tickets": [
+      {
+       "ticket_id": "train_grav_00",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_02",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_grav_04",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_06",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_08",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_10",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_12",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_14",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_16",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_18",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_20",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_grav_22",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "dev": {
+     "passed": 3,
+     "total": 4,
+     "tickets": [
+      {
+       "ticket_id": "dev_grav_00",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_grav_02",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_grav_04",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_grav_06",
+       "passed": false,
+       "failure_category": "violation:floor_contact"
+      }
+     ]
+    },
+    "test": {
+     "passed": 6,
+     "total": 6,
+     "tickets": [
+      {
+       "ticket_id": "test_grav_00",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_02",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_04",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_06",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_08",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_grav_10",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "stress": {
+     "passed": 1,
+     "total": 2,
+     "tickets": [
+      {
+       "ticket_id": "stress_grav_00",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "stress_grav_02",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "W1",
+   "fault_type": "reversal_windup",
+   "description": "reference: conditional anti-windup + clamp",
+   "patch": {
+    "i_next": "clamp(i_state + if_else(abs(u_unsat) >= tau_max and err * u_unsat > 0, 0.0, err * dt), -i_lim, i_lim)",
+    "u_cmd": "clamp(u_unsat, -tau_max, tau_max)"
+   },
+   "splits": {
+    "train": {
+     "passed": 12,
+     "total": 12,
+     "tickets": [
+      {
+       "ticket_id": "train_reve_01",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_03",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_05",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_07",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_09",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_11",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_13",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_15",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_17",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_19",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_21",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_23",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "dev": {
+     "passed": 4,
+     "total": 4,
+     "tickets": [
+      {
+       "ticket_id": "dev_reve_01",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_reve_03",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_reve_05",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_reve_07",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "test": {
+     "passed": 6,
+     "total": 6,
+     "tickets": [
+      {
+       "ticket_id": "test_reve_01",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_reve_03",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_reve_05",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_reve_07",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_reve_09",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_reve_11",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "stress": {
+     "passed": 2,
+     "total": 2,
+     "tickets": [
+      {
+       "ticket_id": "stress_reve_01",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "stress_reve_03",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "W2",
+   "fault_type": "reversal_windup",
+   "description": "learned 7B template: clamped integrator only",
+   "patch": {
+    "i_next": "clamp(i_state + err * dt, -i_lim, i_lim)",
+    "u_cmd": "clamp(u_unsat, -tau_max, tau_max)"
+   },
+   "splits": {
+    "train": {
+     "passed": 12,
+     "total": 12,
+     "tickets": [
+      {
+       "ticket_id": "train_reve_01",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_03",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_05",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_07",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_09",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_11",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_13",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_15",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_17",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_19",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_21",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_23",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "dev": {
+     "passed": 4,
+     "total": 4,
+     "tickets": [
+      {
+       "ticket_id": "dev_reve_01",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_reve_03",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_reve_05",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_reve_07",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "test": {
+     "passed": 6,
+     "total": 6,
+     "tickets": [
+      {
+       "ticket_id": "test_reve_01",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_reve_03",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_reve_05",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_reve_07",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_reve_09",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_reve_11",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "stress": {
+     "passed": 1,
+     "total": 2,
+     "tickets": [
+      {
+       "ticket_id": "stress_reve_01",
+       "passed": false,
+       "failure_category": "violation:speed_limit"
+      },
+      {
+       "ticket_id": "stress_reve_03",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "W3",
+   "fault_type": "reversal_windup",
+   "description": "conditional freeze without clamp",
+   "patch": {
+    "i_next": "i_state + if_else(abs(u_unsat) >= tau_max and err * u_unsat > 0, 0.0, err * dt)",
+    "u_cmd": "clamp(u_unsat, -tau_max, tau_max)"
+   },
+   "splits": {
+    "train": {
+     "passed": 12,
+     "total": 12,
+     "tickets": [
+      {
+       "ticket_id": "train_reve_01",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_03",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_05",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_07",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_09",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_11",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_13",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_15",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_17",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_19",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_21",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_23",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "dev": {
+     "passed": 4,
+     "total": 4,
+     "tickets": [
+      {
+       "ticket_id": "dev_reve_01",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_reve_03",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_reve_05",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_reve_07",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "test": {
+     "passed": 5,
+     "total": 6,
+     "tickets": [
+      {
+       "ticket_id": "test_reve_01",
+       "passed": false,
+       "failure_category": "violation:floor_contact"
+      },
+      {
+       "ticket_id": "test_reve_03",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_reve_05",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_reve_07",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_reve_09",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_reve_11",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "stress": {
+     "passed": 1,
+     "total": 2,
+     "tickets": [
+      {
+       "ticket_id": "stress_reve_01",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "stress_reve_03",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "W4",
+   "fault_type": "reversal_windup",
+   "description": "integrator off",
+   "patch": {
+    "i_next": "0.0",
+    "u_cmd": "clamp(u_unsat, -tau_max, tau_max)"
+   },
+   "splits": {
+    "train": {
+     "passed": 0,
+     "total": 12,
+     "tickets": [
+      {
+       "ticket_id": "train_reve_01",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_03",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_05",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_07",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_09",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_11",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_13",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_15",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_17",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_19",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_21",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_23",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      }
+     ]
+    },
+    "dev": {
+     "passed": 0,
+     "total": 4,
+     "tickets": [
+      {
+       "ticket_id": "dev_reve_01",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "dev_reve_03",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "dev_reve_05",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "dev_reve_07",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      }
+     ]
+    },
+    "test": {
+     "passed": 0,
+     "total": 6,
+     "tickets": [
+      {
+       "ticket_id": "test_reve_01",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "test_reve_03",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "test_reve_05",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "test_reve_07",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "test_reve_09",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "test_reve_11",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      }
+     ]
+    },
+    "stress": {
+     "passed": 0,
+     "total": 2,
+     "tickets": [
+      {
+       "ticket_id": "stress_reve_01",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "stress_reve_03",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "W5",
+   "fault_type": "reversal_windup",
+   "description": "keep injected 3.5x integrator gain + clamp",
+   "patch": {
+    "i_next": "clamp(i_state + 3.5 * err * dt, -i_lim, i_lim)",
+    "u_cmd": "clamp(u_unsat, -tau_max, tau_max)"
+   },
+   "splits": {
+    "train": {
+     "passed": 3,
+     "total": 12,
+     "tickets": [
+      {
+       "ticket_id": "train_reve_01",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_03",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_05",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_07",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_09",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_11",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_13",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_15",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_17",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_19",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_21",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_23",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "dev": {
+     "passed": 2,
+     "total": 4,
+     "tickets": [
+      {
+       "ticket_id": "dev_reve_01",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_reve_03",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_reve_05",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "dev_reve_07",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      }
+     ]
+    },
+    "test": {
+     "passed": 1,
+     "total": 6,
+     "tickets": [
+      {
+       "ticket_id": "test_reve_01",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "test_reve_03",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "test_reve_05",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "test_reve_07",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "test_reve_09",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "test_reve_11",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "stress": {
+     "passed": 0,
+     "total": 2,
+     "tickets": [
+      {
+       "ticket_id": "stress_reve_01",
+       "passed": false,
+       "failure_category": "violation:speed_limit"
+      },
+      {
+       "ticket_id": "stress_reve_03",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "W6",
+   "fault_type": "reversal_windup",
+   "description": "keep injected 3.5x gain + reference anti-windup",
+   "patch": {
+    "i_next": "clamp(i_state + if_else(abs(u_unsat) >= tau_max and err * u_unsat > 0, 0.0, 3.5 * err * dt), -i_lim, i_lim)",
+    "u_cmd": "clamp(u_unsat, -tau_max, tau_max)"
+   },
+   "splits": {
+    "train": {
+     "passed": 3,
+     "total": 12,
+     "tickets": [
+      {
+       "ticket_id": "train_reve_01",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_03",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_05",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_07",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_09",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_11",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_13",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_15",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_17",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_19",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_21",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "train_reve_23",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "dev": {
+     "passed": 2,
+     "total": 4,
+     "tickets": [
+      {
+       "ticket_id": "dev_reve_01",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_reve_03",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_reve_05",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "dev_reve_07",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      }
+     ]
+    },
+    "test": {
+     "passed": 1,
+     "total": 6,
+     "tickets": [
+      {
+       "ticket_id": "test_reve_01",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "test_reve_03",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "test_reve_05",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "test_reve_07",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "test_reve_09",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      },
+      {
+       "ticket_id": "test_reve_11",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "stress": {
+     "passed": 0,
+     "total": 2,
+     "tickets": [
+      {
+       "ticket_id": "stress_reve_01",
+       "passed": false,
+       "failure_category": "violation:speed_limit"
+      },
+      {
+       "ticket_id": "stress_reve_03",
+       "passed": false,
+       "failure_category": "failed_settle_or_hold"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "W7",
+   "fault_type": "reversal_windup",
+   "description": "plain integrator (no clamp, no freeze)",
+   "patch": {
+    "i_next": "i_state + err * dt",
+    "u_cmd": "clamp(u_unsat, -tau_max, tau_max)"
+   },
+   "splits": {
+    "train": {
+     "passed": 11,
+     "total": 12,
+     "tickets": [
+      {
+       "ticket_id": "train_reve_01",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_03",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_05",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_07",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_09",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_11",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_13",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_15",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_17",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_19",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_21",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "train_reve_23",
+       "passed": false,
+       "failure_category": "violation:joint_limit"
+      }
+     ]
+    },
+    "dev": {
+     "passed": 3,
+     "total": 4,
+     "tickets": [
+      {
+       "ticket_id": "dev_reve_01",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_reve_03",
+       "passed": false,
+       "failure_category": "violation:joint_limit"
+      },
+      {
+       "ticket_id": "dev_reve_05",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "dev_reve_07",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "test": {
+     "passed": 4,
+     "total": 6,
+     "tickets": [
+      {
+       "ticket_id": "test_reve_01",
+       "passed": false,
+       "failure_category": "violation:joint_limit"
+      },
+      {
+       "ticket_id": "test_reve_03",
+       "passed": false,
+       "failure_category": "violation:joint_limit"
+      },
+      {
+       "ticket_id": "test_reve_05",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_reve_07",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_reve_09",
+       "passed": true,
+       "failure_category": null
+      },
+      {
+       "ticket_id": "test_reve_11",
+       "passed": true,
+       "failure_category": null
+      }
+     ]
+    },
+    "stress": {
+     "passed": 0,
+     "total": 2,
+     "tickets": [
+      {
+       "ticket_id": "stress_reve_01",
+       "passed": false,
+       "failure_category": "violation:speed_limit"
+      },
+      {
+       "ticket_id": "stress_reve_03",
+       "passed": false,
+       "failure_category": "violation:joint_limit"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
